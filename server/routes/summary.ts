@@ -200,7 +200,7 @@ router.post("/generate-summary",async(req:Request,res:Response):Promise<any>=>{
     const response = await prisma.summary.upsert({
         where:{
             userId_urlHash:{
-                userId:user.id,
+                userId:user.id!,
                 urlHash:hashedUrl
             },
         },
@@ -212,7 +212,7 @@ router.post("/generate-summary",async(req:Request,res:Response):Promise<any>=>{
             urlHash:hashedUrl,
             url:url,
             summary:masterSummary.content as string,
-            userId:user.id,
+            userId:user.id!,
         }
     })
     // intializing chat here
