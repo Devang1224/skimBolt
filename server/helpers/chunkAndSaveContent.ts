@@ -283,11 +283,13 @@ export async function chunkAndSaveContent(
       );
     }
 
-   // console.log("Embeddings generated", {
-   //   correlationId,
-   //   embeddingCount: embeddings.length,
-   //   durationMs: embeddingDuration,
-   // });
+    console.log("Embedding diagnostics:", {
+      totalEmbeddings: embeddings.length,
+      dimensions: embeddings.map((e) => e?.length),
+      emptyEmbeddings: embeddings
+        .map((e, index) => ({ index, length: e?.length }))
+        .filter((e) => !e.length),
+    });
 
  
     const urlArray = Array(successfulChunks.length).fill(hashedUrl);
