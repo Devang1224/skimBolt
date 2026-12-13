@@ -10,6 +10,7 @@ import { Provider } from "@prisma/client";
 import { sendExtensionToken } from "./helpers/sendTokenToExtension";
 import cookieParser from "cookie-parser";
 import { getRedisClient } from "./lib/redis";
+import { verifyNextAuthToken } from "./middlewares/verfiyNextAuthToken";
 
 dotenv.config();
 
@@ -24,7 +25,7 @@ declare global {
   namespace Express {
     export interface Request {
       user: {
-        id:string;
+        id?:string;
         name: string;
         email: string;
         provider: Provider;
@@ -47,7 +48,7 @@ app.use("/api/v1/extension-token", sendExtensionToken);
 
 
 // app.use("/api/v1/summary",summaryRouter);
-app.use("/api/v1/auth",authenticateUser,authRouter);
+app.use("/api/v1/auth",verifyNextAuthToken,authRouter);
 app.use("/api/v1/summary",authenticateUser,summaryRouter);
 app.use("/api/v1/summaryChat",authenticateUser,summaryChatRouter);
 

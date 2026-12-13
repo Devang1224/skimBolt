@@ -7,7 +7,7 @@ import { FiZap } from "react-icons/fi";
 import { FaChrome } from "react-icons/fa";
 import { motion, type Easing, type Variants } from "framer-motion";
 import { scrollAndReset } from "@/utils/anchorScrollReset";
-import toast from "react-hot-toast";
+
 
 const Hero = () => {
   const easeOut: Easing = [0.16, 1, 0.3, 1];
