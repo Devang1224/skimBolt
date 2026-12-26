@@ -14,6 +14,6 @@ export function scrollAndReset(e: React.MouseEvent<HTMLAnchorElement>) {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   
-    // Remove hash from URL
+    // remove hash from url
     history.replaceState(null, '', window.location.pathname);
   }

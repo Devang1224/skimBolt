@@ -31,7 +31,8 @@ export default function Navbar() {
             console.log("Extension response:", response);
             // clearing the cookie
             document.cookie =
-              "auth-token=; domain=localhost; samesite=strict; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+  "auth-token=; Path=/; Max-Age=0; SameSite=Lax" +
+  (process.env.NODE_ENV === "production" ? "; Secure" : "");
           }
         );
       } else {
