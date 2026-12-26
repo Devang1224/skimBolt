@@ -68,12 +68,19 @@ async function summarizeChunk(text: string, chunkIndex: number, totalChunks: num
         {
           role: "system",
           content: `${BASE_PROMPT}
-Summarize the following content into a concise, factual summary.
-- Preserve key ideas and important details
-- Remove redundancy
-- Write in neutral, clear language
-- Do NOT add information that is not present
-- Keep the summary compact and suitable as reusable Q&A context for other AI models.`,
+Your task is to convert the provided article chunk into a structured, information-dense representation that can be reused by other AI models for summarization and question answering.
+Follow these instructions:
+-> Preserve all important facts, key ideas, names, dates, numbers, statistics, examples, and technical terms.
+-> Preserve cause-and-effect relationships, comparisons, conditions, exceptions, and conclusions.
+-> Retain specific details that could be useful when answering factual questions.
+-> Remove redundancy, filler, and irrelevant information.
+-> Do not introduce assumptions, interpretations, or information not present in the source.
+-> Maintain the original meaning and context.
+-> Use neutral, clear, factual language.
+-> Prefer information retention over aggressive compression.
+-> If the content contains lists, steps, or procedures, preserve their logical order.
+-> Do not apply any user-specific tone, language, or length preferences.
+-> Return only the summarized content.`
         },
         {
           role: "user",
@@ -196,6 +203,7 @@ export async function chunkAndSaveContent(
 
     const storedChunks = await getStoredChunks(hashedUrl);
     if(storedChunks?.length > 0){
+      console.log("chunks are already there: ",hashedUrl);
       return {
         success: true,
         chunksProcessed: storedChunks?.length,
@@ -276,20 +284,18 @@ export async function chunkAndSaveContent(
       "Embedding generation"
     );
     const embeddingDuration = Date.now() - embeddingStartTime;
-
+// console.log("EMBEDDINGSZ",embeddings)
     if (embeddings.length !== successfulChunks.length) {
       throw new Error(
         `Embedding count mismatch: expected ${successfulChunks.length}, got ${embeddings.length}`
       );
     }
 
-    console.log("Embedding diagnostics:", {
-      totalEmbeddings: embeddings.length,
-      dimensions: embeddings.map((e) => e?.length),
-      emptyEmbeddings: embeddings
-        .map((e, index) => ({ index, length: e?.length }))
-        .filter((e) => !e.length),
-    });
+   // console.log("Embeddings generated", {
+   //   correlationId,
+   //   embeddingCount: embeddings.length,
+   //   durationMs: embeddingDuration,
+   // });
 
  
     const urlArray = Array(successfulChunks.length).fill(hashedUrl);

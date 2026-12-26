@@ -18,6 +18,7 @@ const redis_1 = __importDefault(require("../lib/redis"));
 const db_1 = __importDefault(require("../lib/db"));
 const generateSummary_1 = require("../helpers/generateSummary");
 const chunkAndSaveContent_1 = require("../helpers/chunkAndSaveContent");
+const gethashedUrl_1 = require("../helpers/gethashedUrl");
 const router = express_1.default.Router();
 router.post("/check-summary", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -74,7 +75,7 @@ router.post("/generate-summary", (req, res) => __awaiter(void 0, void 0, void 0,
         const { textContent, url } = req.body;
         const userSettings = (_a = req.body) === null || _a === void 0 ? void 0 : _a.settings;
         const user = req.user;
-        const hashedUrl = base_64_1.default.encode(url);
+        const hashedUrl = yield (0, gethashedUrl_1.getHashedUrl)(url, userSettings);
         const { summarizedChunks } = yield (0, chunkAndSaveContent_1.chunkAndSaveContent)(textContent, hashedUrl);
         //  const summarizedChunks =  [
         //     'This guide, updated January 2nd, 2026, offers a step-by-step process for beginners to create a blog in approximately 20 minutes, requiring only basic computer skills. Authored by Scott Chow, who has been building blogs since 2002, it aims to help users avoid common mistakes.\n' +
@@ -177,7 +178,7 @@ router.post("/generate-summary", (req, res) => __awaiter(void 0, void 0, void 0,
             return res.status(500).json("Unable to summarize chunks");
         }
         const masterSummary = yield (0, generateSummary_1.generateMasterSummary)(summarizedChunks, userSettings);
-        console.log("MASTER SUMMARY________", masterSummary);
+        // console.log("MASTER SUMMARY________", masterSummary);
         console.log("USERID________: ", user === null || user === void 0 ? void 0 : user.id);
         if (!masterSummary.content) {
             return res.status(500).json({

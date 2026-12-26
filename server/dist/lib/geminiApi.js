@@ -20,6 +20,7 @@ exports.llm = new google_genai_1.ChatGoogleGenerativeAI({
     apiKey: process.env.GOOGLE_API_KEY
 });
 exports.embedd = new google_genai_1.GoogleGenerativeAIEmbeddings({
-    model: "text-embedding-004",
-    apiKey: process.env.GOOGLE_API_KEY
+    model: "gemini-embedding-2",
+    apiKey: process.env.GOOGLE_API_KEY,
+    outputDimensionality: 768,
 });

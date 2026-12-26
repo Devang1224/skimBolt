@@ -36,7 +36,7 @@ router.post("/",async (req,res):Promise<any>=>{
             throw new Error("Unable to generate embeddings");
         }
         const userQueryEmbedding = `[${embeddings.join(",")}]`;
-
+        console.log("URL HASHEDQUERY TO GET QUERY RESULTS",hashedUrl);
         const queryContext = await prisma.$queryRaw<
         { content: string; similarity: number }[]
         >`

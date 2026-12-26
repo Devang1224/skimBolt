@@ -39,6 +39,7 @@ router.post("/", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
             throw new Error("Unable to generate embeddings");
         }
         const userQueryEmbedding = `[${embeddings.join(",")}]`;
+        console.log("URL HASHEDQUERY TO GET QUERY RESULTS", hashedUrl);
         const queryContext = yield db_1.default.$queryRaw `
            SELECT content, 1 - (embedding <=> ${userQueryEmbedding}::vector) AS Similarity
            FROM blog_summary_chunks

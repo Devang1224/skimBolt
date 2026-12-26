@@ -5,6 +5,7 @@ import prisma from "../lib/db";
 import { generateMasterSummary } from "../helpers/generateSummary";
 import { chunkAndSaveContent } from "../helpers/chunkAndSaveContent";
 import { UserSettings } from "../types";
+import { getHashedUrl } from "../helpers/gethashedUrl";
 
 
 const router = express.Router();
@@ -77,10 +78,7 @@ router.post("/generate-summary",async(req:Request,res:Response):Promise<any>=>{
         } = req.body;
         const userSettings:UserSettings = req.body?.settings;
         const user = req.user;
-
-
-      const hashedUrl = base64.encode(url);
-
+        const hashedUrl = await getHashedUrl(url,userSettings);
 
       const { summarizedChunks } = await chunkAndSaveContent(textContent,hashedUrl);
     //  const summarizedChunks =  [
@@ -186,7 +184,7 @@ router.post("/generate-summary",async(req:Request,res:Response):Promise<any>=>{
     
     const masterSummary = await generateMasterSummary(summarizedChunks,userSettings);
     
-    console.log("MASTER SUMMARY________", masterSummary);
+    // console.log("MASTER SUMMARY________", masterSummary);
     console.log("USERID________: ", user?.id);
 
        if(!masterSummary.content){
