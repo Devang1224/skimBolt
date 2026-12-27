@@ -5,12 +5,23 @@ function redirectToLogin() {
 }
 
 
+
 function safeJsonParse<T>(str: string): T {
   try {
-    const cleaned = str.replace(/`|`/g, "").trim();
-    return JSON.parse(cleaned);
+    
+
+    const cleaned = str
+      .trim()
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+
+
+    return JSON.parse(cleaned) as T;
   } catch (err) {
     console.error("Invalid JSON returned by AI:", err);
+    // console.error("Raw AI response:", str);
+
     throw new Error("AI returned invalid JSON.");
   }
 }
