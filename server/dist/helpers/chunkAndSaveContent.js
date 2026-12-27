@@ -237,7 +237,7 @@ function chunkAndSaveContent(content, hashedUrl) {
             const embeddingStartTime = Date.now();
             const embeddings = yield (0, withTimeout_1.withTimeout)(geminiApi_1.embedd.embedDocuments(successfulChunks), EMBEDDING_TIMEOUT_MS, "Embedding generation");
             const embeddingDuration = Date.now() - embeddingStartTime;
-            console.log("EMBEDDINGSZ", embeddings);
+            // console.log("EMBEDDINGSZ",embeddings)
             if (embeddings.length !== successfulChunks.length) {
                 throw new Error(`Embedding count mismatch: expected ${successfulChunks.length}, got ${embeddings.length}`);
             }
